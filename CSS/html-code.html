@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS Demo App — Inline, Internal, External</title>
+
+  <!-- EXTERNAL CSS -->
+  <link rel="stylesheet" href="css-code.css" />
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* Specific internal styles to demo IDs, pseudo-classes, and advanced selectors */
+    #internal-demo {
+      border-left: 6px solid var(--accent);
+      background: rgba(99, 102, 241, 0.08);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-block: 1rem 1.5rem;
+    }
+    /* Descendant + attribute + pseudo-class */
+    #internal-demo a[target="_blank"] {
+      text-decoration: underline;
+    }
+    #internal-demo a[target="_blank"]:hover {
+      opacity: 0.8;
+    }
+    /* Pseudo-element */
+    #internal-demo h2::before {
+      content: "★ ";
+      font-weight: 700;
+    }
+    /* nth-child example */
+    .note li:nth-child(odd) {
+      background: rgba(0,0,0,0.03);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">CSS Demo App</h1>
+    <nav class="nav">
+      <a href="#selectors">Selectors</a>
+      <a href="#spacing">Spacing & Borders</a>
+      <a href="#layout">Flexbox & Grid</a>
+      <a href="#responsive">Responsive</a>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noreferrer">CSS Docs</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- INLINE CSS -->
+    <div class="inline-demo">
+      <button
+        style="background:#10b981;color:white;border:none;padding:.7rem 1rem;border-radius:12px;cursor:pointer;font-weight:600"
+        title="This button is styled inline"
+      >
+        Inline-styled Button
+      </button>
+      <small>← This uses <strong>inline CSS</strong> (style="...")</small>
+    </div>
+
+    <section id="selectors" class="card">
+      <h2>Selectors: element, class, ID, descendant, attribute, pseudo</h2>
+
+      <div id="internal-demo">
+        <h2>Internal CSS Box</h2>
+        <p>
+          This box is styled via the <code>&lt;style&gt;</code> tag in <code>&lt;head&gt;</code>.
+          It also demonstrates:
+        </p>
+        <ul class="note">
+          <li><strong>ID selector</strong> (<code>#internal-demo</code>)</li>
+          <li><strong>Descendant selector</strong> (<code>#internal-demo a</code>)</li>
+          <li><strong>Attribute selector</strong> (<code>a[target="_blank"]</code>)</li>
+          <li><strong>Pseudo-class</strong> (<code>:hover</code>) &amp; <strong>pseudo-element</strong> (<code>::before</code>)</li>
+        </ul>
+        <p>
+          Try this link (attribute selector): 
+          <a href="https://example.com" target="_blank" rel="noreferrer">Opens in new tab</a>
+        </p>
+      </div>
+
+      <div class="selector-showcase">
+        <p class="pill">I’m styled by a <strong>.class</strong> selector.</p>
+        <p id="unique-pill">I’m styled by an <strong>#id</strong> selector.</p>
+        <p>Plain <strong>element</strong> selectors affect text and spacing here.</p>
+      </div>
+    </section>
+
+    <section id="spacing" class="card">
+      <h2>Colors, Fonts, Margins, Padding, Borders</h2>
+      <div class="box-demo">
+        <div class="box one">
+          <h3>Box 1</h3>
+          <p>Has margin, padding, and a solid border.</p>
+        </div>
+        <div class="box two">
+          <h3>Box 2</h3>
+          <p>Dashed border + custom font-size + rounded corners.</p>
+        </div>
+        <div class="box three">
+          <h3>Box 3</h3>
+          <p>Double border + shadow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="layout" class="card">
+      <h2>Layout: Flexbox & Grid</h2>
+
+      <h3>Flexbox toolbar</h3>
+      <div class="toolbar">
+        <button class="btn">New</button>
+        <button class="btn">Save</button>
+        <button class="btn">Export</button>
+        <div class="spacer"></div>
+        <input class="search" placeholder="Search..." />
+      </div>
+
+      <h3>Grid card layout</h3>
+      <div class="card-grid">
+        <article class="tile" data-role="info">
+          <h4>Card A</h4>
+          <p>Uses CSS Grid. Resize the window to see columns change.</p>
+        </article>
+        <article class="tile" data-role="warning">
+          <h4>Card B</h4>
+          <p>Attribute selector can target <code>[data-role]</code>.</p>
+        </article>
+        <article class="tile" data-role="success">
+          <h4>Card C</h4>
+          <p>Hover me to see a subtle lift.</p>
+        </article>
+        <article class="tile" data-role="info">
+          <h4>Card D</h4>
+          <p>Auto-fits nicely on larger screens.</p>
+        </article>
+        <article class="tile" data-role="warning">
+          <h4>Card E</h4>
+          <p>And stacks on mobile.</p>
+        </article>
+        <article class="tile" data-role="success">
+          <h4>Card F</h4>
+          <p>Clean, responsive spacing with CSS variables.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="responsive" class="card">
+      <h2>Responsive Design (Media Queries)</h2>
+      <p>
+        Shrink the viewport to trigger <code>@media</code> rules: font sizes, grid columns,
+        and toolbar layout adjust for tablets and phones.
+      </p>
+      <ul>
+        <li><code>@media (max-width: 900px)</code> → Grid goes to 2 columns.</li>
+        <li><code>@media (max-width: 600px)</code> → Single column, bigger touch targets.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>©Sanjam@2025 CSS Demo App</small>
+  </footer>
+</body>
+</html>
